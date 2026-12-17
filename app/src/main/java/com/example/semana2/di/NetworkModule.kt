@@ -1,9 +1,12 @@
 package com.example.semana2.di
 
+import com.example.semana2.data.remote.api.ClienteApiService
 import com.example.semana2.data.remote.api.GeneroApiService
 import com.example.semana2.data.remote.api.LibroApiService
+import com.example.semana2.data.repository.ClienteRepositoryImpl
 import com.example.semana2.data.repository.GeneroRepositoryImpl
 import com.example.semana2.data.repository.LibroRepositoryImpl
+import com.example.semana2.domain.repository.ClienteRepository
 import com.example.semana2.domain.repository.GeneroRepository
 import com.example.semana2.domain.repository.LibroRepository
 import dagger.Module
@@ -21,6 +24,7 @@ import javax.inject.Singleton
 object NetworkModule {
     private const val LIBROS_BASE_URL = "https://6i8awf09oe.execute-api.us-east-1.amazonaws.com/"
     private const val GENEROS_BASE_URL = "https://w5zrx5hfme.execute-api.us-east-1.amazonaws.com/"
+    private const val CLIENTES_BASE_URL = "https://dr49mq3eji.execute-api.us-east-1.amazonaws.com/"
 
     @Provides
     @Singleton
@@ -66,6 +70,24 @@ object NetworkModule {
         return retrofit.create(GeneroApiService::class.java)
     }
 
+    // --- Retrofit para Clientes ---
+    @Provides
+    @Singleton
+    @ClientesRetrofit
+    fun provideClientesRetrofit(okHttpClient: OkHttpClient): Retrofit {
+        return Retrofit.Builder()
+            .baseUrl(CLIENTES_BASE_URL)
+            .client(okHttpClient)
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideClienteApiService(@ClientesRetrofit retrofit: Retrofit): ClienteApiService {
+        return retrofit.create(ClienteApiService::class.java)
+    }
+
     // --- Repositorio Libro---
     @Provides
     @Singleton
@@ -78,5 +100,12 @@ object NetworkModule {
     @Singleton
     fun provideGeneroRepository(generoApi: GeneroApiService): GeneroRepository {
         return GeneroRepositoryImpl(generoApi)
+    }
+
+    // --- Repositorio Cliente---
+    @Provides
+    @Singleton
+    fun provideClienteRepository(clienteApi: ClienteApiService): ClienteRepository {
+        return ClienteRepositoryImpl(clienteApi)
     }
 }

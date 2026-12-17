@@ -9,3 +9,7 @@ annotation class LibrosRetrofit
 @Qualifier
 @Retention(AnnotationRetention.BINARY)
 annotation class GenerosRetrofit
+
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class ClientesRetrofit

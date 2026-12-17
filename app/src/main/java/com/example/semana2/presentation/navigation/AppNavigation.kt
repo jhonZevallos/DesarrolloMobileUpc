@@ -6,6 +6,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.semana2.presentation.screen.buscar.BuscarScreen
+import com.example.semana2.presentation.screen.clientes.ClientesScreen
 import com.example.semana2.presentation.screen.detalle.DetalleScreen
 import com.example.semana2.presentation.screen.formulario.FormularioScreen
 import com.example.semana2.presentation.screen.inicio.InicioScreen
@@ -42,6 +43,10 @@ fun AppNavigation(navController: NavHostController){
             BuscarScreen(onDetalleLibro = {id->
                 navController.navigate(BottomNavItem.Detalle.passId(id))
             })
+        }
+
+        composable(BottomNavItem.Clientes.ruta){
+            ClientesScreen()
         }
     }
 }

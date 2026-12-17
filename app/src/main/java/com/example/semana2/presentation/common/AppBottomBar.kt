@@ -13,7 +13,7 @@ import com.example.semana2.presentation.navigation.BottomNavItem
 
 @Composable
 fun AppBottomBar(navController: NavHostController){
-    val opciones = listOf(BottomNavItem.Inicio, BottomNavItem.Form, BottomNavItem.Buscar)
+    val opciones = listOf(BottomNavItem.Inicio, BottomNavItem.Form, BottomNavItem.Buscar, BottomNavItem.Clientes)
 
     NavigationBar {
         val navBackStackEntry by navController.currentBackStackEntryAsState()
